@@ -1,0 +1,59 @@
+<div class="container">
+  <div class="header">
+    <h1>🏭 WarehousePro</h1>
+    <div class="nav-buttons">
+      <button class="btn-nav" (click)="goToProducts()">📦 Products</button>
+      <button class="btn-logout" (click)="logout()">Sign Out →</button>
+    </div>
+  </div>
+
+  <div class="stock-section">
+    <h2>Stock Management</h2>
+
+    <div class="form-box">
+      <h3>Add Stock Movement</h3>
+      <div class="form-grid">
+        <select [(ngModel)]="selectedProductId">
+          <option value="">Select Product</option>
+          <option *ngFor="let p of products" [value]="p.id">
+            {{ p.productName }} ({{ p.productCode }})
+          </option>
+        </select>
+        <select [(ngModel)]="movementType">
+          <option value="IN">Stock IN</option>
+          <option value="OUT">Stock OUT</option>
+        </select>
+        <input [(ngModel)]="quantity" type="number" placeholder="Enter Quantity" />
+      </div>
+      <button class="btn-save" (click)="addStockMovement()">Save Movement</button>
+    </div>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Product</th>
+            <th>Movement</th>
+            <th>Quantity</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let stock of stocks">
+            <td style="color:#888;">{{ stock.id }}</td>
+            <td style="font-weight:500;">{{ stock.product?.productName }}</td>
+            <td>
+              <span [class]="stock.movementType === 'IN' ? 'badge-in' : 'badge-out'">
+                {{ stock.movementType }}
+              </span>
+            </td>
+            <td>{{ stock.quantity }}</td>
+            <td style="color:#888;">{{ stock.updatedAt | date:'short' }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="table-footer">{{ stocks.length }} total movements</div>
+    </div>
+  </div>
+</div>
